@@ -1,0 +1,54 @@
+<div class="container">
+  <div class="card">
+    <h1>Palindrome String Checker</h1>
+    <p class="subtitle">Check if a string is a palindrome</p>
+    
+    <div class="input-group">
+      <input
+        type="text"
+        [(ngModel)]="inputString"
+        (keypress)="onKeyPress($event)"
+        placeholder="Enter a string to check..."
+        class="input-field"
+        aria-label="String input"
+      />
+    </div>
+
+    <div class="button-group">
+      <button (click)="checkPalindrome()" class="btn btn-primary">
+        Check
+      </button>
+      <button (click)="clear()" class="btn btn-secondary">
+        Clear
+      </button>
+    </div>
+
+    <div *ngIf="result" class="result" [class.palindrome]="isPalindrome" [class.not-palindrome]="isPalindrome === false">
+      <h2>{{ result }}</h2>
+    </div>
+
+    <div *ngIf="cleanedString && isPalindrome !== null" class="info">
+      <p><strong>Original:</strong> {{ inputString }}</p>
+      <p><strong>Cleaned:</strong> {{ cleanedString }}</p>
+    </div>
+
+    <div class="examples">
+      <h3>Try these examples:</h3>
+      <div class="example-buttons">
+        <button (click)="inputString = 'racecar'; checkPalindrome();" class="example-btn">
+          racecar
+        </button>
+        <button (click)="inputString = 'A man, a plan, a canal: Panama'; checkPalindrome();" class="example-btn">
+          A man, a plan, a canal: Panama
+        </button>
+        <button (click)="inputString = 'hello'; checkPalindrome();" class="example-btn">
+          hello
+        </button>
+        <button (click)="inputString = 'Madam'; checkPalindrome();" class="example-btn">
+          Madam
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
